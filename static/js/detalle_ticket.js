@@ -57,6 +57,12 @@ const CLASE_ESTADO_DET = {
 async function cargarDetalleTicket(id) {
 	try {
 		const res = await fetch(`/api/tickets/${id}`);
+
+		if (res.status === 403 || res.status === 404) {
+			window.location.reload();
+			return;
+		}
+
 		if (!res.ok) {
 			document.getElementById('ticket-subject').textContent = 'Error al cargar el ticket';
 			return;
@@ -66,32 +72,32 @@ async function cargarDetalleTicket(id) {
 		const t = data.ticket;
 		if (!t) return;
 
-        document.getElementById('breadcrumb-code').textContent = t.codigo;
-        document.getElementById('ticket-code').textContent = t.codigo;
-        document.getElementById('ticket-subject').textContent = t.asunto;
+		document.getElementById('breadcrumb-code').textContent = t.codigo;
+		document.getElementById('ticket-code').textContent = t.codigo;
+		document.getElementById('ticket-subject').textContent = t.asunto;
 
 		document.getElementById('ticket-priority-tag').className =
 			`badge ${CLASE_PRIORIDAD_DET[t.prioridad] || ''}`;
-        document.getElementById('ticket-priority-tag').textContent = `▥ ${t.prioridad}`;
+		document.getElementById('ticket-priority-tag').textContent = `▥ ${t.prioridad}`;
 
 		document.getElementById('ticket-status-tag').className =
 			`badge ${CLASE_ESTADO_DET[t.estado] || ''}`;
-        document.getElementById('ticket-status-tag').textContent = `▤ ${t.estado}`;
+		document.getElementById('ticket-status-tag').textContent = `▤ ${t.estado}`;
 
 		const tagCategoria = document.querySelectorAll('.ticket-tags .category-tag')[0];
 		const tagEmpresa = document.querySelectorAll('.ticket-tags .category-tag')[1];
-        if (tagCategoria) tagCategoria.textContent = `◉ ${t.categoria}`;
-        if (tagEmpresa) tagEmpresa.textContent = `▦ ${t.empresa}`;
+		if (tagCategoria) tagCategoria.textContent = `◉ ${t.categoria}`;
+		if (tagEmpresa) tagEmpresa.textContent = `▦ ${t.empresa}`;
 
 		calcularSlaDetalleTicket(t);
 
-        document.getElementById('ticket-description').textContent = t.descripcion;
+		document.getElementById('ticket-description').textContent = t.descripcion;
 
 		const metadataItems = document.querySelectorAll('.metadata-item strong');
 		if (metadataItems.length >= 4) {
-            metadataItems[0].textContent = t.solicitante;
-            metadataItems[1].textContent = t.area;
-            metadataItems[2].textContent = t.empresa;
+			metadataItems[0].textContent = t.solicitante;
+			metadataItems[1].textContent = t.area;
+			metadataItems[2].textContent = t.empresa;
 			metadataItems[3].textContent = formatearFecha(t.created_at);
 		}
 
