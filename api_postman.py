@@ -1,9 +1,7 @@
 import uuid
 
 import pymysql
-
 from flask import Blueprint, g, jsonify, request
-from notificaciones import TIPOS as TIPOS_NOTIFICACION
 
 from auth import (
     ROL_ADMIN,
@@ -16,7 +14,17 @@ from auth import (
     validar_clave_nueva,
 )
 from db import conexion, consultar
-from utils import COLOR_RE, DOMINIO_RE, ROLES_EMPRESA, ahora, correo_valido, dominio_de, entero, fecha_iso
+from notificaciones import TIPOS as TIPOS_NOTIFICACION
+from utils import (
+    COLOR_RE,
+    DOMINIO_RE,
+    ROLES_EMPRESA,
+    ahora,
+    correo_valido,
+    dominio_de,
+    entero,
+    fecha_iso,
+)
 
 api_postman_bp = Blueprint("api_postman", __name__)
 
